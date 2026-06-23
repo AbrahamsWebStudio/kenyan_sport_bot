@@ -1,0 +1,98 @@
+.btn-primary,
+.btn-gold,
+.btn-outline,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+  border: calc(var(--space-1) / 4) solid transparent;
+  background: transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-kpl-green), var(--color-kpl-green-light));
+  color: var(--color-light);
+}
+
+.btn-primary:hover {
+  transform: translateY(calc(var(--space-1) * -1));
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-kpl-gold-dark), var(--color-kpl-gold));
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  transform: translateY(calc(var(--space-1) * -1));
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-outline {
+  border-color: var(--color-kpl-green-light);
+  color: var(--color-kpl-green-light);
+}
+
+.btn-outline:hover {
+  background: var(--color-kpl-green-light);
+  color: var(--color-light);
+}
+
+.btn-ghost {
+  border-color: var(--color-dark-border);
+  color: var(--color-light);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--color-dark-border);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.btn-lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-base);
+}
+
+.btn-icon {
+  padding: 0;
+  width: calc(var(--space-8) + var(--space-1));
+  height: calc(var(--space-8) + var(--space-1));
+  border-radius: var(--radius-pill);
+}
+
+.quick-btn {
+  background: var(--color-dark-card);
+  border: calc(var(--space-1) / 4) solid var(--color-dark-border);
+  color: var(--color-light);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.quick-btn:hover {
+  background: var(--color-kpl-green);
+  border-color: var(--color-kpl-green);
+  color: var(--color-light);
+}

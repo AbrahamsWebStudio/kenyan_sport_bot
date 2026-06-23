@@ -1,0 +1,116 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-dark) 75%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 1;
+  width: min(95%, calc(var(--space-20) * 6));
+  max-height: 90vh;
+  background: var(--color-dark-card);
+  border: calc(var(--space-1) / 4) solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+}
+
+.modal-header {
+  padding: var(--space-6);
+  border-bottom: calc(var(--space-1) / 4) solid var(--color-dark-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.modal-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: var(--text-lg);
+  cursor: pointer;
+  color: var(--color-light-muted);
+}
+
+.modal-body {
+  padding: var(--space-6);
+}
+
+.modal-body-text {
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-light-muted);
+}
+
+.modal-footer {
+  padding: var(--space-6);
+  border-top: calc(var(--space-1) / 4) solid var(--color-dark-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.modal-small .modal-content {
+  max-width: calc(var(--space-20) * 5);
+}
+
+.modal-medium .modal-content {
+  max-width: calc(var(--space-20) * 6);
+}
+
+.modal-large .modal-content {
+  max-width: calc(var(--space-20) * 8);
+}
+
+.modal-confirm .modal-header {
+  border-bottom-color: var(--color-kpl-gold);
+}
+
+.modal-success .modal-header {
+  border-bottom-color: var(--color-kpl-green);
+}
+
+.modal-error .modal-header {
+  border-bottom-color: var(--color-kpl-gold-dark);
+}
+
+.modal-icon {
+  color: var(--color-kpl-gold);
+  display: inline-flex;
+  align-items: center;
+}
+
+.modal-message {
+  background: var(--color-dark);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-light);
+}

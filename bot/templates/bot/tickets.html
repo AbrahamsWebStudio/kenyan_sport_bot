@@ -1,0 +1,240 @@
+{% extends "layouts/full_width.html" %}
+
+{% block title %}Book Tickets — Kenya Sport Bot{% endblock %}
+
+{% block content %}
+
+<section class="section tickets-section">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="section-header">
+      <div class="badge badge-gold section-kicker">
+        {% include "components/icon.html" with name="ticket" size=20 %}
+        Ticket Booking
+      </div>
+      <h1 class="heading-1">
+        Book Your <span class="text-gradient-green">Match Tickets</span>
+      </h1>
+      <p class="body-text text-muted section-lead">
+        Select a match, fill in your details and pay via M-Pesa. Your ticket confirmation is instant.
+      </p>
+    </div>
+
+    <div class="tickets-layout">
+
+      <!-- Left: Matches + Form -->
+      <div class="stack-lg">
+
+        <!-- Step 1: Select Match -->
+        <div class="card card-hover stack-md">
+          <h2 class="step-title">
+            <span class="step-index">1</span>
+            Select a Match
+          </h2>
+
+          <div class="stack-md">
+            {% for match in upcoming_matches %}
+            <label class="match-option">
+              <input type="radio" name="selected_match" value="{{ match.id }}" class="match-radio" onchange="selectMatch({{ match.id }}, '{{ match.home_team }} vs {{ match.away_team }}', {{ match.ticket_price }})">
+              <div class="match-card" id="match-{{ match.id }}" onclick="this.previousElementSibling.checked=true; selectMatch({{ match.id }}, '{{ match.home_team }} vs {{ match.away_team }}', {{ match.ticket_price }})">
+                <div class="match-card-header">
+                  <div class="stack-sm">
+                    <div class="match-title">
+                      {% include "components/icon.html" with name="activity" size=20 %}
+                      {{ match.home_team }} vs {{ match.away_team }}
+                    </div>
+                    <div class="match-meta">
+                      <span class="match-meta-item">{% include "components/icon.html" with name="calendar" size=20 %} {{ match.match_date|date:"d M Y — H:i" }}</span>
+                      <span class="match-meta-item">{% include "components/icon.html" with name="building" size=20 %} {{ match.stadium }}</span>
+                    </div>
+                  </div>
+                  <div class="stack-sm text-right">
+                    <div class="match-price">KES {{ match.ticket_price }}</div>
+                    <div class="match-price-label">per ticket</div>
+                  </div>
+                </div>
+              </div>
+            </label>
+            {% empty %}
+            <div class="match-empty">No upcoming matches available yet.</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Step 2: Your Details -->
+        <div class="card card-hover stack-md">
+          <h2 class="step-title">
+            <span class="step-index">2</span>
+            Your Details
+          </h2>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label class="input-label">Full Name</label>
+              <input type="text" id="fanName" class="input" placeholder="e.g. John Kamau">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Phone Number</label>
+              <input type="text" id="phoneNumber" class="input" placeholder="e.g. +254712345678">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Number of Tickets</label>
+            <div class="qty-controls">
+              <button onclick="changeQty(-1)" class="btn-ghost btn-icon" type="button">−</button>
+              <span id="qtyDisplay" class="qty-display">1</span>
+              <button onclick="changeQty(1)" class="btn-ghost btn-icon" type="button">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Book Button -->
+        <button id="bookButton" onclick="bookTicket()" class="btn-gold btn-block btn-lg" type="button">
+          {% include "components/icon.html" with name="ticket" size=20 %}
+          Confirm Booking & Get M-Pesa Details
+        </button>
+
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="sticky-panel stack-lg">
+
+        <!-- Summary Card -->
+        <div class="card-gold summary-card">
+          <h3 class="heading-3 text-heading cluster-sm">
+            {% include "components/icon.html" with name="file-text" size=20 %}
+            Order Summary
+          </h3>
+          <div class="stack-sm">
+            <div class="summary-row">
+              <span class="text-muted">Match</span>
+              <span id="summaryMatch" class="text-heading text-right">— Select a match</span>
+            </div>
+            <div class="summary-row">
+              <span class="text-muted">Tickets</span>
+              <span id="summaryQty" class="text-heading">1</span>
+            </div>
+            <div class="summary-row">
+              <span class="text-muted">Price each</span>
+              <span id="summaryPrice" class="text-heading">KES —</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <span class="text-heading">Total</span>
+              <span id="summaryTotal" class="summary-total">KES —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- How it works -->
+        <div class="card card-hover stack-md">
+          <h3 class="heading-3 text-heading cluster-sm">
+            {% include "components/icon.html" with name="phone" size=20 %}
+            How it works
+          </h3>
+          <div class="steps-list">
+            <div class="steps-item">
+              <span class="steps-number">1.</span>
+              <span class="text-muted">Select your match and fill in your details</span>
+            </div>
+            <div class="steps-item">
+              <span class="steps-number">2.</span>
+              <span class="text-muted">Click confirm to get your M-Pesa Paybill details</span>
+            </div>
+            <div class="steps-item">
+              <span class="steps-number">3.</span>
+              <span class="text-muted">Send payment via M-Pesa and get instant confirmation</span>
+            </div>
+            <div class="steps-item">
+              <span class="steps-number">4.</span>
+              <span class="text-muted">Show your booking reference at the stadium gate</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% include "components/modal.html" with id="confirmModal" title="Booking Confirmed" icon="ticket" footer='<a href="/bot/chat/" class="btn-primary">Chat with Bot</a><button onclick="closeModal(\'confirmModal\')" class="btn-outline">Close</button>' %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let selectedMatchId = null;
+  let selectedMatchName = '';
+  let pricePerTicket = 0;
+  let quantity = 1;
+
+  function selectMatch(id, name, price) {
+    selectedMatchId = id;
+    selectedMatchName = name;
+    pricePerTicket = price;
+    document.querySelectorAll('.match-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('match-' + id).classList.add('selected');
+    updateSummary();
+    showToast('Match selected: ' + name, 'success', 2000);
+  }
+
+  function changeQty(delta) {
+    quantity = Math.max(1, Math.min(10, quantity + delta));
+    document.getElementById('qtyDisplay').textContent = quantity;
+    document.getElementById('summaryQty').textContent = quantity;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    document.getElementById('summaryMatch').textContent = selectedMatchName || '— Select a match';
+    document.getElementById('summaryQty').textContent = quantity;
+    document.getElementById('summaryPrice').textContent = pricePerTicket ? 'KES ' + pricePerTicket : 'KES —';
+    document.getElementById('summaryTotal').textContent = pricePerTicket ? 'KES ' + (pricePerTicket * quantity) : 'KES —';
+  }
+
+  async function bookTicket() {
+    const name = document.getElementById('fanName').value.trim();
+    const phone = document.getElementById('phoneNumber').value.trim();
+
+    if (!selectedMatchId) {
+      showAlert('No Match Selected', 'Please select a match before confirming your booking.', 'warning');
+      return;
+    }
+    if (!name) {
+      showAlert('Name Required', 'Please enter your full name to proceed.', 'warning');
+      return;
+    }
+    if (!phone) {
+      showAlert('Phone Required', 'Please enter your M-Pesa phone number.', 'warning');
+      return;
+    }
+
+    showToast('Processing your booking...', 'info', 4000);
+
+    try {
+      const msg = `BOOK ${selectedMatchId} ${name}`;
+      const res = await fetch('/bot/test/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg, phone: phone})
+      });
+      const data = await res.json();
+
+      const formatted = data.response
+        .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+
+      document.getElementById('confirmModalContent').innerHTML = `
+        <div class="modal-message">
+          ${formatted}
+        </div>
+      `;
+      openModal('confirmModal');
+      showToast('Booking confirmed!', 'success');
+
+    } catch(e) {
+      showAlert('Booking Failed', 'Could not process your booking. Please check your connection and try again.', 'error');
+    }
+  }
+</script>
+{% endblock %}

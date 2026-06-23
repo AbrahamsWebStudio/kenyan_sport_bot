@@ -1,0 +1,104 @@
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kenya Sport Bot{% endblock %}</title>
+    {% tailwind_css %}
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    {% block body %}{% endblock %}
+
+    <script>
+      // ============================================
+      // DROPDOWN
+      // ============================================
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('[data-toggle="dropdown"]').forEach(toggle => {
+          toggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const menu = this.nextElementSibling;
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => {
+              if (m !== menu) m.classList.remove('show');
+            });
+            menu.classList.toggle('show');
+          });
+        });
+        document.addEventListener('click', function() {
+          document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+        });
+      });
+
+      // ============================================
+      // MODAL
+      // ============================================
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+
+      // ============================================
+      // ALERT MODAL — replaces all alert() calls
+      // ============================================
+      function showAlert(title, message, type = 'info') {
+        const icons = {
+          success: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="9 12 12 15 16 9"></polyline></svg>',
+          error: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>',
+          warning: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="17" r="1"></circle></svg>',
+          info: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="16" x2="12" y2="12"></line><circle cx="12" cy="8" r="1"></circle></svg>'
+        };
+        const colors = {
+          error: 'var(--color-kpl-gold-dark)',
+          success: 'var(--color-kpl-green-light)',
+          warning: 'var(--color-kpl-gold)',
+          info: 'var(--color-kpl-green)'
+        };
+        document.getElementById('alertModalIcon').innerHTML = icons[type] || icons.info;
+        document.getElementById('alertModalTitle').textContent = title;
+        document.getElementById('alertModalBody').innerHTML = message;
+        document.getElementById('alertModalHeader').style.borderBottomColor = colors[type] || colors.info;
+        openModal('alertModal');
+      }
+
+      // ============================================
+      // TOAST — low priority notifications
+      // ============================================
+      function showToast(message, type = 'info', duration = 3000) {
+        const icons = {
+          success: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="9 12 12 15 16 9"></polyline></svg>',
+          error: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>',
+          warning: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="17" r="1"></circle></svg>',
+          info: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="16" x2="12" y2="12"></line><circle cx="12" cy="8" r="1"></circle></svg>'
+        };
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `
+          <span class="toast-icon">${icons[type]||icons.info}</span>
+          <span class="toast-msg">${message}</span>
+          <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+          <div class="toast-progress"></div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.animation = 'toastOut 0.3s ease forwards';
+          setTimeout(() => toast.remove(), 300);
+        }, duration);
+      }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

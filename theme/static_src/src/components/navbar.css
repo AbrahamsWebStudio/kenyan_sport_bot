@@ -1,0 +1,66 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: var(--space-4) 0;
+  background: color-mix(in srgb, var(--color-dark) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: calc(var(--space-1) / 4) solid var(--color-dark-border);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: calc(var(--space-6) + var(--space-1));
+  height: calc(var(--space-6) + var(--space-1));
+  border-radius: var(--radius-pill);
+  background: var(--color-kpl-green);
+  color: var(--color-light);
+  font-weight: 800;
+  font-size: var(--text-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-title {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-light);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.navbar-link {
+  color: var(--color-light-muted);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: var(--transition-fast);
+}
+
+.navbar-link:hover {
+  color: var(--color-light);
+}
+
+.navbar-links .btn-primary {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}

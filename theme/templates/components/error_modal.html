@@ -1,0 +1,18 @@
+<div id="alertModal" class="modal modal-medium modal-alert">
+  <div class="modal-overlay" onclick="closeModal('alertModal')"></div>
+  <div class="modal-content">
+    <div class="modal-header" id="alertModalHeader">
+      <div class="modal-title-group">
+        <span class="modal-icon" id="alertModalIcon"></span>
+        <h3 class="modal-title" id="alertModalTitle">Alert</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('alertModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="alertModalBody" class="modal-body-text"></div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('alertModal')" class="btn-primary">OK</button>
+    </div>
+  </div>
+</div>

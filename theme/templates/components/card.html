@@ -1,0 +1,11 @@
+{# Reusable Card Component #}
+{# Usage: {% include "components/card.html" with title="Card Title" content="Card content" %} #}
+<div class="card">
+  {% if title %}
+  <h3 class="heading-3 text-heading">{{ title }}</h3>
+  {% endif %}
+  <div class="body-text">
+    {{ content|default:"" }}
+    {% block card_content %}{% endblock %}
+  </div>
+</div>

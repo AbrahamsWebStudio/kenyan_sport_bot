@@ -1,0 +1,13 @@
+{# Reusable Dropdown Component #}
+{# Usage: {% include "components/dropdown.html" with label="Select Option" options=options %} #}
+<div class="dropdown">
+  <button class="dropdown-toggle btn-outline" type="button" data-toggle="dropdown">
+    {{ label|default:"Select" }}
+    {% include "components/icon.html" with name="chevron-down" size=20 class="dropdown-arrow" %}
+  </button>
+  <ul class="dropdown-menu">
+    {% for option in options %}
+    <li><a href="{{ option.href|default:'#' }}" class="dropdown-item">{{ option.text }}</a></li>
+    {% endfor %}
+  </ul>
+</div>

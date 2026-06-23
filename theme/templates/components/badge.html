@@ -1,0 +1,5 @@
+{# Reusable Badge Component #}
+{# Usage: {% include "components/badge.html" with text="New" variant="green" %} #}
+<span class="badge badge-{{ variant|default:'green' }}">
+  {{ text }}
+</span>

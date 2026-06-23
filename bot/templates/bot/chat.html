@@ -1,0 +1,187 @@
+{% extends "layouts/full_width.html" %}
+
+{% block title %}Chat — Kenya Sport Bot{% endblock %}
+
+{% block content %}
+
+<section class="section chat-section">
+  <div class="container chat-layout">
+
+    <!-- Left: Info Panel -->
+    <div class="stack-lg">
+      <div class="badge badge-green section-kicker">🤖 Live Bot</div>
+      <h1 class="heading-1">
+        Chat with<br>
+        <span class="text-gradient-green">Kenya Sport Bot</span>
+      </h1>
+      <p class="body-text text-muted section-lead">
+        Ask anything about KPL — scores, fixtures, team info or book your match tickets directly through this chat.
+      </p>
+
+      <!-- Quick commands -->
+      <div class="card card-hover stack-md">
+        <h3 class="heading-3 stat-green">⚡ Quick Commands</h3>
+        <div class="stack-sm">
+          <div class="cluster-sm small-text">
+            <span class="stat-gold">→</span>
+            <code class="command-code">hello</code>
+            <span class="text-muted">Show main menu</span>
+          </div>
+          <div class="cluster-sm small-text">
+            <span class="stat-gold">→</span>
+            <code class="command-code">scores</code>
+            <span class="text-muted">Live match scores</span>
+          </div>
+          <div class="cluster-sm small-text">
+            <span class="stat-gold">→</span>
+            <code class="command-code">matches</code>
+            <span class="text-muted">Upcoming fixtures</span>
+          </div>
+          <div class="cluster-sm small-text">
+            <span class="stat-gold">→</span>
+            <code class="command-code">gor</code>
+            <span class="text-muted">Gor Mahia info</span>
+          </div>
+          <div class="cluster-sm small-text">
+            <span class="stat-gold">→</span>
+            <code class="command-code">tickets</code>
+            <span class="text-muted">Book match tickets</span>
+          </div>
+          <div class="cluster-sm small-text">
+            <span class="stat-gold">→</span>
+            <code class="command-code">BOOK 1 John Kamau</code>
+            <span class="text-muted">Book ticket #1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platforms -->
+      <div class="card card-hover stack-md">
+        <h3 class="heading-3 stat-green">📱 Also available on</h3>
+        <div class="cluster-sm">
+          <div class="cluster-sm text-muted small-text">
+            <span>💬</span> WhatsApp
+          </div>
+          <div class="cluster-sm text-muted small-text">
+            <span>✈️</span> Telegram
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Chat Window -->
+    <div class="sticky-panel">
+      <div class="chat-window">
+
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div class="chat-avatar">⚽</div>
+          <div class="stack-sm chat-header-text">
+            <div class="chat-title">Kenya Sport Bot</div>
+            <div class="chat-status">🟢 Online — KPL Official Assistant</div>
+          </div>
+          <div class="badge badge-live">LIVE</div>
+        </div>
+
+        <!-- Quick Reply Buttons -->
+        <div class="chat-quick-bar">
+          <button class="quick-btn" onclick="sendQuick('hello')">👋 Menu</button>
+          <button class="quick-btn" onclick="sendQuick('scores')">🔴 Scores</button>
+          <button class="quick-btn" onclick="sendQuick('matches')">📅 Matches</button>
+          <button class="quick-btn" onclick="sendQuick('gor')">⚽ Gor Mahia</button>
+          <button class="quick-btn" onclick="sendQuick('tickets')">🎟️ Tickets</button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chatMessages" class="chat-messages">
+
+          <!-- Welcome message -->
+          <div class="msg-bot">
+            👋 Welcome to <strong>Kenya Sport Bot!</strong> ⚽🇰🇪<br>
+            Tap a button above or type a message to get started!
+            <div class="msg-time">now</div>
+          </div>
+
+        </div>
+
+        <!-- Typing indicator -->
+        <div id="typingIndicator" class="typing-indicator">
+          <div class="msg-bot">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-row">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type a message..."
+            class="input chat-input"
+            onkeypress="if(event.key==='Enter') sendMessage()"
+          />
+          <button onclick="sendMessage()" class="chat-send">➤</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function getTime() {
+    return new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  }
+
+  function addMessage(text, sender) {
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = sender === 'user' ? 'msg-user' : 'msg-bot';
+
+    // Bold markdown *text* → <strong>text</strong>
+    const formatted = text.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
+    div.innerHTML = formatted + `<div class="msg-time">${getTime()}</div>`;
+
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addMessage(msg, 'user');
+    input.value = '';
+
+    // Show typing
+    document.getElementById('typingIndicator').style.display = 'block';
+    document.getElementById('chatMessages').scrollTop = 99999;
+
+    try {
+      const res = await fetch('/bot/test/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg, phone: '+254700000000'})
+      });
+      const data = await res.json();
+      document.getElementById('typingIndicator').style.display = 'none';
+      addMessage(data.response, 'bot');
+    } catch(e) {
+      document.getElementById('typingIndicator').style.display = 'none';
+      addMessage('❌ Could not connect to bot. Make sure the server is running.', 'bot');
+    }
+  }
+
+  function sendQuick(msg) {
+    document.getElementById('chatInput').value = msg;
+    sendMessage();
+  }
+</script>
+{% endblock %}

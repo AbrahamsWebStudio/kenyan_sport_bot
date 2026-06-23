@@ -1,0 +1,115 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.input-label {
+  font-weight: 600;
+  color: var(--color-light);
+  font-size: var(--text-sm);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-dark-card);
+  border: calc(var(--space-1) / 4) solid var(--color-dark-border);
+  border-radius: var(--radius-md);
+  color: var(--color-light);
+  font-size: var(--text-base);
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.input:focus {
+  border-color: var(--color-kpl-green-light);
+}
+
+.input::placeholder {
+  color: var(--color-light-muted);
+}
+
+.input-error {
+  color: var(--color-kpl-gold-dark);
+  font-size: var(--text-sm);
+}
+
+.match-radio {
+  display: none;
+}
+
+.match-option {
+  display: block;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dropdown-arrow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  min-width: calc(var(--space-20) * 4);
+  background: var(--color-dark-card);
+  border: calc(var(--space-1) / 4) solid var(--color-dark-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+  display: none;
+  list-style: none;
+  padding: var(--space-2) 0;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-light);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  font-size: var(--text-sm);
+}
+
+.dropdown-item:hover {
+  background: var(--color-kpl-green);
+  color: var(--color-light);
+}
+
+.command-code {
+  background: var(--color-dark);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-light);
+}

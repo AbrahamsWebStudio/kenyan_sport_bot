@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Tokens */
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/shadows.css";
+
+/* Components */
+@import "./components/buttons.css";
+@import "./components/cards.css";
+@import "./components/badges.css";
+@import "./components/forms.css";
+@import "./components/modal.css";
+@import "./components/toast.css";
+@import "./components/navbar.css";
+
+/* Layouts */
+@import "./layouts/grid.css";
+@import "./layouts/sections.css";
+
+/* Utilities */
+@import "./utilities/typography.css";
+@import "./utilities/animations.css";

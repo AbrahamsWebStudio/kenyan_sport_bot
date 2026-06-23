@@ -1,0 +1,11 @@
+{# Reusable Form Component #}
+{# Usage: {% include "components/form.html" with action="/submit" method="post" %} #}
+<form action="{{ action }}" method="{{ method|default:'post' }}" {% if enctype %}enctype="{{ enctype }}"{% endif %} class="form">
+  {% csrf_token %}
+  {% block form_fields %}{% endblock %}
+  <div class="form-row">
+    {% block form_actions %}
+    <button type="submit" class="btn-primary">{{ submit_text|default:"Submit" }}</button>
+    {% endblock %}
+  </div>
+</form>

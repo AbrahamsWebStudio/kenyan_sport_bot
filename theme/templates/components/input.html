@@ -1,0 +1,21 @@
+{# Reusable Input Component #}
+{# Usage: {% include "components/input.html" with type="text" name="username" placeholder="Enter username" %} #}
+<div class="input-group">
+  {% if label %}
+  <label for="{{ id|default:name }}" class="input-label">{{ label }}</label>
+  {% endif %}
+  <input
+    type="{{ type|default:'text' }}"
+    id="{{ id|default:name }}"
+    name="{{ name }}"
+    value="{{ value|default:'' }}"
+    placeholder="{{ placeholder|default:'' }}"
+    class="input"
+    {% if required %}required{% endif %}
+    {% if min %}min="{{ min }}"{% endif %}
+    {% if max %}max="{{ max }}"{% endif %}
+  >
+  {% if error %}
+  <span class="input-error">{{ error }}</span>
+  {% endif %}
+</div>

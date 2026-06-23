@@ -1,0 +1,32 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: var(--gap-md);
+}
+
+.grid-2 {
+  grid-template-columns: var(--grid-cols-2);
+}
+
+.grid-3 {
+  grid-template-columns: var(--grid-cols-3);
+}
+
+.grid-4 {
+  grid-template-columns: var(--grid-cols-4);
+}
+
+@media (max-width: 768px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

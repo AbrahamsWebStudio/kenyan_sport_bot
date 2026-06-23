@@ -1,0 +1,207 @@
+{% extends "layouts/full_width.html" %}
+
+{% block title %}Kenya Sport Bot — Your Official KPL Assistant{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="section hero">
+  <div class="hero-glow"></div>
+
+  <div class="container hero-grid">
+
+    <!-- Left: Text -->
+    <div class="stack-lg animate-fade-in-up">
+      <div class="badge badge-green section-kicker">
+        {% include "components/icon.html" with name="activity" size=20 %}
+        Live KPL Updates
+      </div>
+      <h1 class="heading-1">
+        Your Official<br>
+        <span class="text-gradient-green">KPL Football</span><br>
+        Assistant
+      </h1>
+      <p class="body-text text-muted section-lead">
+        Get live scores, team lineups, upcoming fixtures and book match tickets — all through a simple chat. Available 24/7 on WhatsApp and Telegram.
+      </p>
+      <div class="hero-actions">
+        <a href="/bot/chat/" class="btn-gold">Chat with Bot</a>
+        <a href="#features" class="btn-outline">
+          Learn More
+          {% include "components/icon.html" with name="arrow-down" size=20 %}
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value stat-green">18+</div>
+          <div class="hero-stat-label">KPL Teams</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value stat-gold">24/7</div>
+          <div class="hero-stat-label">Available</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value stat-green">M-Pesa</div>
+          <div class="hero-stat-label">Payments</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Phone mockup -->
+    <div class="hero-phone">
+      <div class="phone-mock">
+        <div class="phone-header">
+          <div class="phone-avatar">K</div>
+          <div class="stack-sm">
+            <div class="phone-title">Kenya Sport Bot</div>
+            <div class="phone-subtitle">Online</div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="phone-bubble phone-bubble-bot">
+            Welcome to Kenya Sport Bot! Tap a button above or type a message to get started!
+          </div>
+          <div class="phone-bubble phone-bubble-user">
+            gor mahia next match?
+          </div>
+          <div class="phone-bubble phone-bubble-bot">
+            Kenya Sport Bot<br>
+            Kasarani Stadium<br>
+            vs AFC Leopards<br>
+            25 Apr 2026 — 19:00<br>
+            KES 500
+          </div>
+          <div class="phone-bubble phone-bubble-user">
+            book 1 John Kamau
+          </div>
+          <div class="phone-bubble phone-bubble-bot">
+            Booking Confirmed!<br>
+            KES 500 via M-Pesa<br>
+            Paybill: 522533
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge badge-gold section-kicker">
+        {% include "components/icon.html" with name="bolt" size=20 %}
+        Features
+      </div>
+      <h2 class="heading-2">Everything a <span class="text-gradient-green">KPL Fan</span> Needs</h2>
+      <p class="body-text text-muted section-lead">One bot. All the football info you need.</p>
+    </div>
+    <div class="grid-3 feature-grid">
+      <div class="card card-hover feature-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="activity" size=24 %}</div>
+        <h3 class="heading-3 text-heading">Live Scores</h3>
+        <p class="small-text text-muted">Real-time KPL match scores as the action happens.</p>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="calendar" size=24 %}</div>
+        <h3 class="heading-3 text-heading">Fixtures</h3>
+        <p class="small-text text-muted">Upcoming matches, kick-off times, stadium locations.</p>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="users" size=24 %}</div>
+        <h3 class="heading-3 text-heading">Team Info</h3>
+        <p class="small-text text-muted">Full details on Gor Mahia, AFC Leopards, Bandari and more.</p>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="ticket" size=24 %}</div>
+        <h3 class="heading-3 text-heading">Ticket Booking</h3>
+        <p class="small-text text-muted">Book match tickets directly through chat. No queues.</p>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="credit-card" size=24 %}</div>
+        <h3 class="heading-3 text-heading">M-Pesa Payments</h3>
+        <p class="small-text text-muted">Pay via M-Pesa Paybill. Instant confirmation.</p>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="clock" size=24 %}</div>
+        <h3 class="heading-3 text-heading">24/7 Available</h3>
+        <p class="small-text text-muted">The bot never sleeps. Always online for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ TEAMS ============ -->
+<section class="section" id="teams">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge badge-green section-kicker">
+        {% include "components/icon.html" with name="star" size=20 %}
+        KPL Teams
+      </div>
+      <h2 class="heading-2">Supported <span class="text-gradient-green">Clubs</span></h2>
+    </div>
+    <div class="grid-4 team-grid">
+      {% for team in teams %}
+      <div class="card card-hover team-card">
+        <div class="feature-icon">{% include "components/icon.html" with name="star" size=24 %}</div>
+        <h3 class="heading-3 text-heading">{{ team.name }}</h3>
+        <div class="team-meta">
+          <span class="team-meta-item">{% include "components/icon.html" with name="building" size=20 %} {{ team.stadium }}</span>
+          <span class="team-meta-item">{% include "components/icon.html" with name="map-pin" size=20 %} {{ team.city }}</span>
+        </div>
+        <div class="badge badge-gold team-founded">Est. {{ team.founded }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ TICKETS CTA ============ -->
+<section class="section" id="tickets">
+  <div class="container text-center">
+    <div class="badge badge-gold section-kicker">
+      {% include "components/icon.html" with name="ticket" size=20 %}
+      Book Now
+    </div>
+    <h2 class="heading-2">
+      Ready to Watch <span class="text-gradient-green">Live Football?</span>
+    </h2>
+    <p class="body-text text-muted section-lead">
+      Book your tickets in seconds. Pay with M-Pesa and get instant confirmation.
+    </p>
+    <div class="grid-3 ticket-preview-grid">
+      {% for match in upcoming_matches %}
+      <div class="card-gold card-hover ticket-card">
+        <div class="badge badge-live section-kicker">
+          {% include "components/icon.html" with name="calendar" size=20 %}
+          Upcoming
+        </div>
+        <h3 class="heading-3 text-heading">{{ match.home_team }} vs {{ match.away_team }}</h3>
+        <div class="ticket-card-meta">
+          <span class="ticket-card-meta-item">{% include "components/icon.html" with name="building" size=20 %} {{ match.stadium }}</span>
+          <span class="ticket-card-meta-item">{% include "components/icon.html" with name="calendar" size=20 %} {{ match.match_date|date:"d M Y — H:i" }}</span>
+        </div>
+        <div class="ticket-card-footer">
+          <span class="ticket-card-price">KES {{ match.ticket_price }}</span>
+          <a href="/bot/chat/" class="btn-primary btn-sm">Book</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="/bot/chat/" class="btn-gold btn-lg">
+      Open Bot & Book Tickets
+    </a>
+  </div>
+</section>
+
+{% endblock %}

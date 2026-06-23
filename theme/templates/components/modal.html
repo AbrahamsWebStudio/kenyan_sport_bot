@@ -1,0 +1,30 @@
+{# Reusable Modal Component #}
+{# Usage: {% include "components/modal.html" with id="myModal" title="Modal Title" size="medium" type="default" icon="info" footer="<button>Custom</button>" %} #}
+{# Variants: size (small|medium|large), type (default|confirm|success|error) #}
+<div id="{{ id }}" class="modal modal-{{ size|default:'medium' }} modal-{{ type|default:'default' }}">
+  <div class="modal-overlay" onclick="closeModal('{{ id }}')"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        {% if icon %}{% include "components/icon.html" with name=icon size=20 class="modal-icon" %}{% endif %}
+        <h3 class="modal-title">{{ title }}</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('{{ id }}')">×</button>
+    </div>
+    <div class="modal-body">
+      {% if content %}
+      {{ content|safe }}
+      {% else %}
+      <div id="{{ id }}Content"></div>
+      {% endif %}
+    </div>
+    <div class="modal-footer">
+      {% if footer %}
+      {{ footer|safe }}
+      {% else %}
+      <button class="btn-outline" onclick="closeModal('{{ id }}')">Cancel</button>
+      <button class="btn-primary" onclick="submitModal('{{ id }}')">OK</button>
+      {% endif %}
+    </div>
+  </div>
+</div>

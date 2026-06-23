@@ -1,0 +1,13 @@
+:root {
+  --color-kpl-green: #006600;
+  --color-kpl-green-light: #00aa00;
+  --color-kpl-green-dark: #004400;
+  --color-kpl-gold: #FFD700;
+  --color-kpl-gold-dark: #B8960C;
+  --color-dark: #0a0a0a;
+  --color-dark-card: #111111;
+  --color-dark-border: #222222;
+  --color-dark-muted: #444444;
+  --color-light: #f5f5f5;
+  --color-light-muted: #999999;
+}

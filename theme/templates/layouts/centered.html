@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block body %}
+  {% include "components/navbar.html" %}
+
+  <main class="centered-layout">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  {% include "components/footer.html" %}
+{% endblock %}
